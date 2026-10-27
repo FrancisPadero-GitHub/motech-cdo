@@ -5,6 +5,7 @@ import { ServicesSection } from "@/components/landing_2_components/services-sect
 import { VehiclesSection } from "@/components/landing_2_components/vehicles-section"
 import { LocationMapSection } from "@/components/landing_2_components/location-map-section"
 import { FAQSection } from "@/components/landing_2_components/faq-section"
+import { MembershipSection } from "@/components/landing_2_components/membership-section"
 import { CtaBanner } from "@/components/landing_2_components/cta-banner"
 import { Footer } from "@/components/landing_2_components/footer"
 import { FloatingCallBar } from "@/components/landing_2_components/floating-call-bar"
@@ -26,6 +27,9 @@ export default function Landing2Page() {
 
       {/* What We Do & Offer: Services grid with dual CTAs */}
       <ServicesSection />
+
+      {/* Membership Program: Annual ₱300 fee with labor, lubes/tires/batteries/oils, and parts discounts */}
+      <MembershipSection />
 
       {/* Vehicles We Service: Pick-ups, SUVs, Sedans, Vans, Fleet Accounts */}
       <VehiclesSection />

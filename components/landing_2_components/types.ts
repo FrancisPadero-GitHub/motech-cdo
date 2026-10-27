@@ -36,8 +36,8 @@ export const BUSINESS_INFO = {
   viberClean: "639672185745",
   email: "motechcdo@gmail.com",
   facebookUrl: "https://www.facebook.com/motechcdo/",
-  googleMapsUrl: "https://maps.google.com/?q=B18+L5+Pueblo+de+Oro+Cagayan+De+Oro+City+Misamis+Oriental",
-  googleMapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3947.886071477484!2d124.6215357758778!3d8.455486591584857!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x32ff8d9258aa410d%3A0xc3b83984e7a89d4!2sPueblo%20de%20Oro%2C%20Cagayan%20de%20Oro%2C%20Misamis%20Oriental!5e0!3m2!1sen!2sph!4v1700000000000!5m2!1sen!2sph",
+  googleMapsUrl: "https://maps.app.goo.gl/c8mr1HbeJriFrbq17",
+  googleMapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3947.886071477484!2d124.6189653!3d8.4571988!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x32ff8d005b4498c1%3A0x78f3535be5d054c!2sMotech%20CDO%20Branch!5e0!3m2!1sen!2sph!4v1700000000000!5m2!1sen!2sph",
   openingHours: {
     weekdays: "Mon - Sat: 8:00 AM – 5:00 PM",
     sunday: "Closed (Viber/Phone On-Call)",
