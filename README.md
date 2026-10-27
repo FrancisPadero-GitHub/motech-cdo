@@ -1,4 +1,4 @@
-# 🚗 Motech CDO — Landing Page & Appointment Booking Platform
+# 🚗 Motech CDO - Landing Page & Appointment Booking Platform
 
 Modern, high-performance landing page and online service booking platform for **Motech Cagayan de Oro (CDO)**, built with Next.js 16, React 19, Tailwind CSS v4, and Framer Motion.
 
@@ -109,12 +109,12 @@ motech-cdo/
 
 In the project directory, you can run:
 
-- `pnpm dev` — Starts Next.js in development mode with HMR.
-- `pnpm build` — Builds the optimized production application.
-- `pnpm start` — Starts the Next.js production server.
-- `pnpm lint` — Runs ESLint checks across the codebase.
-- `pnpm typecheck` — Runs TypeScript type checking without emitting files.
-- `pnpm format` — Formats files using Prettier.
+- `pnpm dev` - Starts Next.js in development mode with HMR.
+- `pnpm build` - Builds the optimized production application.
+- `pnpm start` - Starts the Next.js production server.
+- `pnpm lint` - Runs ESLint checks across the codebase.
+- `pnpm typecheck` - Runs TypeScript type checking without emitting files.
+- `pnpm format` - Formats files using Prettier.
 
 ---
 

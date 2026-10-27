@@ -171,7 +171,7 @@ export const UserProfileCard: React.FC<UserProfileCardProps> = ({ userId }) => {
 
 ## 6. Environment, Payments & Webhooks (project-specific)
 
-- **PayMongo & Resend calls** live server-side only (route handlers / server actions) — never called from client components.
+- **PayMongo & Resend calls** live server-side only (route handlers / server actions) - never called from client components.
 - **Webhook handlers** (`payment_webhook_events`, Resend webhooks) must verify signatures before processing and must be idempotent (safe to receive the same event twice).
 - **RLS**: Any new Supabase table defaults to RLS **enabled**. Disabling RLS requires an explicit, documented reason in the migration comment.
 - **Foreign keys touching `auth.users`**: default to `ON DELETE SET NULL` unless the record should hard-delete with the user.

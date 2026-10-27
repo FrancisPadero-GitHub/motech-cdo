@@ -52,7 +52,7 @@ export function Footer() {
                 className="size-10 rounded-lg bg-white border border-white/20 flex items-center justify-center text-[#7360f2] hover:bg-white/90 transition-colors shadow-2xs"
                 aria-label="Viber Channel"
               >
-                {/* Viber — using MessageCircle for a clean, reliable render */}
+                {/* Viber - using MessageCircle for a clean, reliable render */}
                 <MessageCircleIcon className="size-5" />
               </a>
             </div>

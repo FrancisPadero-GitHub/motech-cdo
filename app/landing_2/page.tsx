@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function Landing2Page() {
   return (
-    <main className="min-h-screen bg-background text-foreground selection:bg-primary/20 selection:text-primary">
+    <main className="min-h-screen bg-neutral-950 text-white selection:bg-primary/20 selection:text-primary">
       {/* Navbar with Services, Vehicles We Service, FAQs, and Main Phone Number */}
       <Navbar />
 

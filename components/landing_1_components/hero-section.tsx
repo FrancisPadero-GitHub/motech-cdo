@@ -65,7 +65,7 @@ export function HeroSection() {
 
             {/* Subhead */}
             <p className="text-base sm:text-lg text-neutral-300 max-w-2xl leading-relaxed">
-              Dealership-grade computerized diagnostics, expert synthetic oil change (PMS), brake overhauls, and aircon care — engineered around transparent quotes, genuine OEM fluids, and certified technicians in Pueblo, CDO.
+              Dealership-grade computerized diagnostics, expert synthetic oil change (PMS), brake overhauls, and aircon care - engineered around transparent quotes, genuine OEM fluids, and certified technicians in Pueblo, CDO.
             </p>
 
             {/* Technical Specs checklist */}

@@ -1,6 +1,8 @@
 "use client"
 
 import * as React from "react"
+import Image from "next/image"
+import { motion, useScroll, useTransform } from "framer-motion"
 import {
   Accordion,
   AccordionContent,
@@ -37,38 +39,69 @@ const FAQ_LIST: FAQItem[] = [
 ]
 
 export function FAQSection() {
+  const containerRef = React.useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "end start"],
+  })
+
+  const yParallax = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"])
+  const scaleParallax = useTransform(scrollYProgress, [0, 0.5, 1], [1, 1.05, 1.1])
+
   return (
-    <section id="faqs" className="py-16 sm:py-24 bg-background relative border-b border-border">
-      <div className="container mx-auto px-4 sm:px-6 max-w-4xl">
+    <section
+      ref={containerRef}
+      id="faqs"
+      className="py-16 sm:py-24 bg-neutral-950 text-white relative overflow-hidden border-b border-neutral-800/80"
+    >
+      {/* Unique Precision Car Parallax Backdrop - Zero White Wash */}
+      <motion.div
+        style={{ y: yParallax, scale: scaleParallax }}
+        className="absolute inset-0 z-0 pointer-events-none select-none will-change-transform"
+      >
+        <Image
+          src="/images/car_faq_bg.jpg"
+          alt="Automotive Diagnostic Questions"
+          fill
+          priority
+          quality={95}
+          className="object-cover object-center opacity-85 filter contrast-115 brightness-95"
+        />
+        {/* Dark studio scrims matching hero-section - full car visibility */}
+        <div className="absolute inset-0 bg-gradient-to-b from-neutral-950/85 via-neutral-950/50 to-neutral-950/90" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-neutral-950/20 via-neutral-950/50 to-neutral-950/85" />
+      </motion.div>
+
+      <div className="container relative z-10 mx-auto px-4 sm:px-6 max-w-4xl">
         {/* Header */}
         <div className="text-center mb-12 space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-card border border-border text-xs font-semibold text-foreground shadow-2xs">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-neutral-900/80 backdrop-blur-md border border-white/15 text-xs font-semibold text-neutral-200 shadow-md">
             <HelpCircleIcon className="size-3 text-primary" />
             <span>Got Questions?</span>
           </div>
 
-          <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-foreground">
+          <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
             Frequently Asked Questions
           </h2>
 
-          <p className="text-muted-foreground text-sm">
+          <p className="text-neutral-300 text-sm">
             Quick answers about booking, warranties, and bringing your car to Pueblo de Oro.
           </p>
         </div>
 
-        {/* Accordion */}
-        <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-md">
+        {/* Accordion with Frosted Dark Glass */}
+        <div className="rounded-2xl border border-white/10 bg-neutral-900/80 backdrop-blur-md p-6 sm:p-8 shadow-2xl">
           <Accordion type="single" collapsible defaultValue="item-0">
             {FAQ_LIST.map((faq, index) => (
               <AccordionItem
                 key={index}
                 value={`item-${index}`}
-                className="border-b border-border last:border-b-0"
+                className="border-b border-white/10 last:border-b-0"
               >
-                <AccordionTrigger className="text-left text-sm sm:text-base font-semibold text-foreground hover:text-primary py-4 transition-colors">
+                <AccordionTrigger className="text-left text-sm sm:text-base font-semibold text-white hover:text-red-400 py-4 transition-colors">
                   {faq.question}
                 </AccordionTrigger>
-                <AccordionContent className="text-xs sm:text-sm text-muted-foreground leading-relaxed pb-4">
+                <AccordionContent className="text-xs sm:text-sm text-neutral-300 leading-relaxed pb-4">
                   {faq.answer}
                 </AccordionContent>
               </AccordionItem>
@@ -77,13 +110,13 @@ export function FAQSection() {
         </div>
 
         {/* Immediate Call Fallback Banner */}
-        <div className="mt-8 rounded-2xl border border-border bg-muted/40 p-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left shadow-xs">
+        <div className="mt-8 rounded-2xl border border-white/10 bg-neutral-900/80 backdrop-blur-md p-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left shadow-xl">
           <div className="space-y-1">
-            <h4 className="text-sm sm:text-base font-bold text-foreground flex items-center justify-center sm:justify-start gap-1.5">
+            <h4 className="text-sm sm:text-base font-bold text-white flex items-center justify-center sm:justify-start gap-1.5">
               <SparklesIcon className="size-4 text-primary" />
               Have an issue not listed here?
             </h4>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-xs text-neutral-300">
               Skip typing and speak directly with our Pueblo de Oro service advisor now.
             </p>
           </div>
@@ -91,7 +124,7 @@ export function FAQSection() {
           <div className="flex items-center gap-2.5">
             <a
               href={`tel:${BUSINESS_INFO.phoneClean}`}
-              className="inline-flex items-center gap-2 h-9 px-4 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs shadow-xs transition-all"
+              className="inline-flex items-center gap-2 h-9 px-4 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs shadow-md transition-all hover:scale-[1.02] active:scale-[0.98]"
             >
               <PhoneCallIcon className="size-3.5" />
               <span>Call {BUSINESS_INFO.phone}</span>
@@ -101,7 +134,7 @@ export function FAQSection() {
               <Button
                 variant="outline"
                 size="sm"
-                className="border-border bg-card text-foreground hover:bg-muted text-xs h-9 cursor-pointer shadow-2xs"
+                className="border-white/20 bg-neutral-800/80 text-white hover:bg-neutral-800 text-xs h-9 cursor-pointer shadow-sm"
               >
                 Book Bay
               </Button>
@@ -112,4 +145,5 @@ export function FAQSection() {
     </section>
   )
 }
+
 

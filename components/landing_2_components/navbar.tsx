@@ -36,7 +36,7 @@ export function Navbar() {
 
   return (
     <header className="dark sticky top-0 z-50 w-full transition-all duration-300">
-      {/* Top micro-bar — solid primary background */}
+      {/* Top micro-bar - solid primary background */}
       <div className="bg-primary text-primary-foreground text-xs font-bold border-b border-primary-foreground/10 py-1.5 px-4 hidden sm:block">
         <div className="container mx-auto flex items-center justify-between">
           <div className="flex items-center gap-4 text-[11px] font-mono">
@@ -69,7 +69,7 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Main navigation bar — dark background token */}
+      {/* Main navigation bar - dark background token */}
       <div
         className={`w-full border-b transition-all duration-200 ${
           isScrolled
@@ -154,7 +154,7 @@ export function Navbar() {
           </div>
         </div>
 
-        {/* Mobile dropdown menu — dark surface via bg-card */}
+        {/* Mobile dropdown menu - dark surface via bg-card */}
         {mobileMenuOpen && (
           <div className="lg:hidden border-t border-border bg-card px-4 pt-3 pb-5 space-y-3 animate-in fade-in slide-in-from-top-2 duration-200 shadow-lg">
             <div className="flex flex-col space-y-1">
