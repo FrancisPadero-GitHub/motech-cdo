@@ -63,7 +63,7 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
       className={cn(
-        "dark antialiased scroll-smooth",
+        "antialiased scroll-smooth",
         fontMono.variable,
         "font-sans",
         raleway.variable,
@@ -71,7 +71,7 @@ export default function RootLayout({
       )}
     >
       <body className="min-h-screen bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary">
-        <ThemeProvider forcedTheme="dark" defaultTheme="dark">
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           {children}
         </ThemeProvider>
       </body>

@@ -1,3 +1,4 @@
+import { SetRouteTheme } from "@/components/theme-provider"
 import { Navbar } from "@/components/landing_1_components/navbar"
 import { HeroSection } from "@/components/landing_1_components/hero-section"
 import { QuickContactBar } from "@/components/landing_1_components/quick-contact-bar"
@@ -14,6 +15,7 @@ import { FloatingQuickActions } from "@/components/landing_1_components/floating
 export default function Page() {
   return (
     <main className="min-h-screen bg-background text-foreground selection:bg-primary/20 selection:text-primary">
+      <SetRouteTheme theme="dark" />
       <Navbar />
       <HeroSection />
       <QuickContactBar />
