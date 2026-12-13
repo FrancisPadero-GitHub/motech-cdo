@@ -21,8 +21,10 @@ export function CtaBanner() {
 
   return (
     <section ref={containerRef} className="py-16 sm:py-20 relative overflow-hidden bg-neutral-950 text-white border-t border-b border-neutral-800/80">
+    <section ref={containerRef} className="py-12 sm:py-20 relative overflow-hidden bg-neutral-950 text-white border-t border-b border-neutral-800/80">
       <div className="container mx-auto px-4 sm:px-6">
         <div className="relative rounded-3xl border border-white/10 bg-neutral-900/80 backdrop-blur-md p-8 sm:p-12 lg:p-16 text-center max-w-4xl mx-auto shadow-2xl overflow-hidden">
+        <div className="relative rounded-2xl sm:rounded-3xl border border-white/10 bg-neutral-900/80 backdrop-blur-md p-6 sm:p-12 lg:p-16 text-center max-w-4xl mx-auto shadow-2xl overflow-hidden">
           {/* Dynamic Unique Car Background with Parallax Scroll Transition - Zero White Wash */}
           <motion.div
             style={{ y: yParallax, scale: scaleParallax }}
@@ -55,14 +57,17 @@ export function CtaBanner() {
             </h2>
 
             <p className="text-neutral-300 text-sm sm:text-base">
+            <p className="text-neutral-300 text-xs sm:text-base">
               Call our Pueblo de Oro branch to speak with a certified advisor, or book your bay online in under 30 seconds.
             </p>
 
             {/* Big CTA Buttons */}
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+            <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-3.5 max-w-md mx-auto">
               <a
                 href={`tel:${BUSINESS_INFO.phoneClean}`}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-12 px-7 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-sm shadow-lg shadow-primary/30 transition-all hover:scale-[1.02] active:scale-[0.98]"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-11 sm:h-12 px-6 sm:px-7 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs sm:text-sm shadow-lg shadow-primary/30 transition-all hover:scale-[1.02] active:scale-[0.98]"
               >
                 <PhoneCallIcon className="size-4" />
                 <span>Call {BUSINESS_INFO.phone}</span>
@@ -72,6 +77,7 @@ export function CtaBanner() {
                 <Button
                   variant="outline"
                   className="w-full sm:w-auto h-12 px-7 rounded-xl border-white/20 bg-neutral-800/80 hover:bg-neutral-800 text-white font-semibold text-sm backdrop-blur-md transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer shadow-md"
+                  className="w-full sm:w-auto h-11 sm:h-12 px-6 sm:px-7 rounded-xl border-white/20 bg-neutral-800/80 hover:bg-neutral-800 text-white font-semibold text-xs sm:text-sm backdrop-blur-md transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer shadow-md justify-center"
                 >
                   <CalendarDaysIcon className="size-4 mr-2 text-primary" />
                   Book Bay Online
@@ -80,11 +86,13 @@ export function CtaBanner() {
             </div>
 
             <div className="pt-4 flex flex-wrap items-center justify-center gap-4 text-xs text-neutral-400">
+            <div className="pt-3 sm:pt-4 flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-xs text-neutral-400">
               <span className="flex items-center gap-1.5">
                 <MapPinIcon className="size-3.5 text-primary" />
                 Pueblo de Oro, CDO
               </span>
               <span className="text-neutral-600">•</span>
+              <span className="text-neutral-600 hidden xs:inline">•</span>
               <span className="flex items-center gap-1.5">
                 <ClockIcon className="size-3.5 text-emerald-400" />
                 Mon–Sat: 8:00 AM – 5:00 PM

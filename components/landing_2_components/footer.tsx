@@ -16,6 +16,7 @@ export function Footer() {
 
   return (
     <footer className="dark border-t border-border bg-background text-muted-foreground text-xs pb-20 sm:pb-12">
+    <footer className="dark border-t border-border bg-background text-muted-foreground text-xs pb-[calc(5rem+env(safe-area-inset-bottom))] sm:pb-12">
       <div className="container mx-auto px-4 sm:px-6 pt-12 sm:pt-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-12 border-b border-border">
           {/* Col 1: Brand & Tagline */}

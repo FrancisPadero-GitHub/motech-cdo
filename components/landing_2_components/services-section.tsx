@@ -236,6 +236,8 @@ export function ServicesSection() {
           {/* Edge fade overlays blending into dark background */}
           <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-8 sm:w-28 bg-gradient-to-r from-neutral-950 via-neutral-950/80 to-transparent z-10" />
           <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-8 sm:w-28 bg-gradient-to-l from-neutral-950 via-neutral-950/80 to-transparent z-10" />
+          <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-4 sm:w-20 lg:w-28 bg-gradient-to-r from-neutral-950 via-neutral-950/80 to-transparent z-10" />
+          <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-4 sm:w-20 lg:w-28 bg-gradient-to-l from-neutral-950 via-neutral-950/80 to-transparent z-10" />
 
           <div
             ref={scrollRef}
@@ -247,21 +249,25 @@ export function ServicesSection() {
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
             className="flex gap-6 overflow-x-auto scrollbar-none select-none cursor-grab active:cursor-grabbing will-change-scroll py-2"
+            className="flex gap-4 sm:gap-6 overflow-x-auto scrollbar-none select-none cursor-grab active:cursor-grabbing will-change-scroll py-2 touch-pan-x"
             style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
           >
             {[...SERVICES_LIST, ...SERVICES_LIST].map((service, index) => (
               <div
                 key={`${service.id}-${index}`}
                 className="w-[310px] sm:w-[350px] shrink-0 group rounded-xl border border-white/10 bg-neutral-900/80 hover:bg-neutral-900/95 backdrop-blur-md hover:border-primary/50 hover:shadow-2xl transition-all duration-300 overflow-hidden flex flex-col justify-between shadow-xl"
+                className="w-[275px] xs:w-[310px] sm:w-[350px] shrink-0 group rounded-xl border border-white/10 bg-neutral-900/80 hover:bg-neutral-900/95 backdrop-blur-md hover:border-primary/50 hover:shadow-2xl transition-all duration-300 overflow-hidden flex flex-col justify-between shadow-xl"
               >
                 <div>
                   {/* Image Banner */}
                   <div className="relative h-44 w-full overflow-hidden bg-neutral-950">
+                  <div className="relative h-38 xs:h-44 w-full overflow-hidden bg-neutral-950">
                     <Image
                       src={service.image}
                       alt={service.title}
                       fill
                       sizes="(max-width: 768px) 310px, 350px"
+                      sizes="(max-width: 640px) 275px, (max-width: 768px) 310px, 350px"
                       className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-neutral-900 via-transparent to-transparent" />
@@ -269,6 +275,8 @@ export function ServicesSection() {
                     {/* Top Badge */}
                     <div className="absolute top-3 left-3">
                       <span className="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-neutral-950/80 backdrop-blur-md text-white border border-white/15 shadow-sm">
+                    <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3">
+                      <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md text-[10px] sm:text-[11px] font-semibold bg-neutral-950/80 backdrop-blur-md text-white border border-white/15 shadow-sm">
                         {service.badge}
                       </span>
                     </div>
@@ -276,15 +284,19 @@ export function ServicesSection() {
 
                   {/* Content */}
                   <div className="p-5 space-y-3">
+                  <div className="p-4 sm:p-5 space-y-2.5 sm:space-y-3">
                     <div className="flex items-center justify-between text-xs text-neutral-400">
                       <span className="flex items-center gap-1">
+                      <span className="flex items-center gap-1 text-[11px] sm:text-xs">
                         <ClockIcon className="size-3 text-neutral-400" />
                         <span>{service.duration}</span>
                       </span>
                       <span className="text-[11px] text-neutral-400 font-mono">Pueblo Bay</span>
+                      <span className="text-[10px] sm:text-[11px] text-neutral-400 font-mono">Pueblo Bay</span>
                     </div>
 
                     <h3 className="text-lg font-bold text-white group-hover:text-red-400 transition-colors">
+                    <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-red-400 transition-colors">
                       {service.title}
                     </h3>
 
@@ -293,8 +305,10 @@ export function ServicesSection() {
                     </p>
 
                     <ul className="pt-2 space-y-1.5 border-t border-white/10">
+                    <ul className="pt-2 space-y-1 sm:space-y-1.5 border-t border-white/10">
                       {service.keyPoints.map((point, idx) => (
                         <li key={idx} className="flex items-center gap-2 text-xs text-neutral-200">
+                        <li key={idx} className="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs text-neutral-200">
                           <CheckIcon className="size-3.5 text-primary shrink-0" />
                           <span>{point}</span>
                         </li>
@@ -305,6 +319,7 @@ export function ServicesSection() {
 
                 {/* Actions Footer - Dual CTA */}
                 <div className="p-5 pt-0 grid grid-cols-2 gap-2 mt-4">
+                <div className="p-4 sm:p-5 pt-0 grid grid-cols-2 gap-2 mt-3 sm:mt-4">
                   <Button
                     onClick={() => handleBookService(service.title)}
                     className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs h-9 shadow-sm cursor-pointer"
@@ -328,8 +343,10 @@ export function ServicesSection() {
 
         {/* Custom Repair Need Banner with Frosted Dark Glass */}
         <div className="mt-12 rounded-xl border border-white/10 bg-neutral-900/80 backdrop-blur-md p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+        <div className="mt-10 sm:mt-12 rounded-xl border border-white/10 bg-neutral-900/80 backdrop-blur-md p-5 sm:p-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-5 sm:gap-6 shadow-xl">
           <div className="space-y-1 text-center md:text-left">
             <h4 className="text-lg sm:text-xl font-bold text-white">
+            <h4 className="text-base sm:text-xl font-bold text-white">
               Need a specialized repair or casa-alternative quote?
             </h4>
             <p className="text-xs sm:text-sm text-neutral-300">
@@ -338,9 +355,11 @@ export function ServicesSection() {
           </div>
 
           <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 shrink-0">
             <a
               href={`tel:${BUSINESS_INFO.phoneClean}`}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs sm:text-sm shadow-md transition-all hover:scale-[1.02] active:scale-[0.98]"
+              className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs sm:text-sm shadow-md transition-all hover:scale-[1.02] active:scale-[0.98]"
             >
               <PhoneCallIcon className="size-4" />
               <span>Call {BUSINESS_INFO.phone}</span>
@@ -351,6 +370,7 @@ export function ServicesSection() {
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#7360f2] hover:bg-[#604ee0] text-white font-semibold text-xs sm:text-sm shadow-md transition-all hover:scale-[1.02] active:scale-[0.98]"
+              className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-lg bg-[#7360f2] hover:bg-[#604ee0] text-white font-semibold text-xs sm:text-sm shadow-md transition-all hover:scale-[1.02] active:scale-[0.98]"
             >
               <span>Viber: {BUSINESS_INFO.viber}</span>
             </a>

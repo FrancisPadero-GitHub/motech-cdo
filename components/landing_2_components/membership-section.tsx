@@ -96,24 +96,33 @@ export function MembershipSection() {
               <div className="flex items-center gap-4">
                 <div className="size-14 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center shrink-0">
                   <BadgeCheckIcon className="size-7 text-white" />
+            <div className="bg-gradient-to-r from-primary/95 to-primary p-5 sm:p-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 sm:gap-6">
+              <div className="flex items-center gap-3.5 sm:gap-4">
+                <div className="size-12 sm:size-14 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center shrink-0">
+                  <BadgeCheckIcon className="size-6 sm:size-7 text-white" />
                 </div>
                 <div>
                   <p className="text-white/80 text-xs font-semibold uppercase tracking-wider">
+                  <p className="text-white/80 text-[11px] sm:text-xs font-semibold uppercase tracking-wider">
                     Annual Membership Fee
                   </p>
                   <p className="text-white font-extrabold text-3xl sm:text-4xl leading-none mt-0.5">
+                  <p className="text-white font-extrabold text-2xl sm:text-4xl leading-none mt-0.5">
                     ₱300
                   </p>
                   <p className="text-white/80 text-xs mt-1">
+                  <p className="text-white/80 text-[11px] sm:text-xs mt-1">
                     Same rate applies for membership renewal
                   </p>
                 </div>
               </div>
 
               <BookingDialog>
+              <BookingDialog defaultService="Motech Annual Membership (₱300)">
                 <Button
                   variant="secondary"
                   className="shrink-0 h-10 px-6 rounded-xl font-bold text-sm bg-white text-primary hover:bg-white/90 shadow-lg cursor-pointer transition-all hover:scale-[1.02] active:scale-[0.98]"
+                  className="w-full sm:w-auto shrink-0 h-10 px-6 rounded-xl font-bold text-xs sm:text-sm bg-white text-primary hover:bg-white/90 shadow-lg cursor-pointer transition-all hover:scale-[1.02] active:scale-[0.98] justify-center"
                 >
                   Get Membership
                 </Button>
@@ -123,16 +132,20 @@ export function MembershipSection() {
             {/* Discount breakdown */}
             <div className="p-6 sm:p-8">
               <p className="text-xs font-semibold uppercase tracking-wider text-neutral-400 font-mono mb-5">
+            <div className="p-5 sm:p-8">
+              <p className="text-xs font-semibold uppercase tracking-wider text-neutral-400 font-mono mb-4 sm:mb-5">
                 Member Discount Breakdown
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
                 {MEMBERSHIP_BENEFITS.map((benefit) => {
                   const Icon = benefit.icon
                   return (
                     <div
                       key={benefit.label}
                       className={`rounded-xl border p-5 space-y-3 transition-colors ${
+                      className={`rounded-xl border p-4 sm:p-5 space-y-2.5 sm:space-y-3 transition-colors ${
                         benefit.highlight
                           ? "border-primary/50 bg-primary/10"
                           : "border-white/10 bg-neutral-800/60 hover:border-white/20"
@@ -141,6 +154,7 @@ export function MembershipSection() {
                       <div className="flex items-center justify-between">
                         <div
                           className={`size-9 rounded-lg flex items-center justify-center ${
+                          className={`size-8 sm:size-9 rounded-lg flex items-center justify-center ${
                             benefit.highlight ? "bg-primary/20" : "bg-neutral-800"
                           }`}
                         >
@@ -151,6 +165,7 @@ export function MembershipSection() {
                         {/* Discount badge */}
                         <span
                           className={`px-2.5 py-1 rounded-md text-sm font-extrabold tabular-nums ${
+                          className={`px-2.5 py-1 rounded-md text-xs sm:text-sm font-extrabold tabular-nums ${
                             benefit.highlight
                               ? "bg-primary text-primary-foreground shadow-sm"
                               : "bg-white/10 text-white"
@@ -162,6 +177,7 @@ export function MembershipSection() {
 
                       <div>
                         <p className="text-white font-bold text-sm leading-snug">{benefit.label}</p>
+                        <p className="text-white font-bold text-xs sm:text-sm leading-snug">{benefit.label}</p>
                         <p className="text-neutral-300 text-xs mt-1 leading-relaxed">{benefit.description}</p>
                       </div>
                     </div>
@@ -171,6 +187,7 @@ export function MembershipSection() {
 
               {/* Fine print */}
               <p className="mt-6 text-[11px] text-neutral-400 text-center leading-relaxed">
+              <p className="mt-5 sm:mt-6 text-[11px] text-neutral-400 text-center leading-relaxed">
                 Discounts apply per visit and cannot be combined with other ongoing promos. Membership is
                 non-transferable and valid at the Pueblo de Oro branch.
               </p>

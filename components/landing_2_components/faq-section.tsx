@@ -90,7 +90,7 @@ export function FAQSection() {
         </div>
 
         {/* Accordion with Frosted Dark Glass */}
-        <div className="rounded-2xl border border-white/10 bg-neutral-900/80 backdrop-blur-md p-6 sm:p-8 shadow-2xl">
+        <div className="rounded-2xl border border-white/10 bg-neutral-900/80 backdrop-blur-md p-5 sm:p-8 shadow-2xl">
           <Accordion type="single" collapsible defaultValue="item-0">
             {FAQ_LIST.map((faq, index) => (
               <AccordionItem
@@ -98,10 +98,10 @@ export function FAQSection() {
                 value={`item-${index}`}
                 className="border-b border-white/10 last:border-b-0"
               >
-                <AccordionTrigger className="text-left text-sm sm:text-base font-semibold text-white hover:text-red-400 py-4 transition-colors">
+                <AccordionTrigger className="text-left text-xs sm:text-base font-semibold text-white hover:text-red-400 py-3.5 sm:py-4 transition-colors">
                   {faq.question}
                 </AccordionTrigger>
-                <AccordionContent className="text-xs sm:text-sm text-neutral-300 leading-relaxed pb-4">
+                <AccordionContent className="text-xs sm:text-sm text-neutral-300 leading-relaxed pb-3.5 sm:pb-4">
                   {faq.answer}
                 </AccordionContent>
               </AccordionItem>
@@ -110,7 +110,7 @@ export function FAQSection() {
         </div>
 
         {/* Immediate Call Fallback Banner */}
-        <div className="mt-8 rounded-2xl border border-white/10 bg-neutral-900/80 backdrop-blur-md p-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left shadow-xl">
+        <div className="mt-6 sm:mt-8 rounded-2xl border border-white/10 bg-neutral-900/80 backdrop-blur-md p-5 sm:p-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 text-center sm:text-left shadow-xl">
           <div className="space-y-1">
             <h4 className="text-sm sm:text-base font-bold text-white flex items-center justify-center sm:justify-start gap-1.5">
               <SparklesIcon className="size-4 text-primary" />
@@ -121,10 +121,10 @@ export function FAQSection() {
             </p>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full sm:w-auto shrink-0">
             <a
               href={`tel:${BUSINESS_INFO.phoneClean}`}
-              className="inline-flex items-center gap-2 h-9 px-4 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs shadow-md transition-all hover:scale-[1.02] active:scale-[0.98]"
+              className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs shadow-md transition-all hover:scale-[1.02] active:scale-[0.98]"
             >
               <PhoneCallIcon className="size-3.5" />
               <span>Call {BUSINESS_INFO.phone}</span>
@@ -134,7 +134,7 @@ export function FAQSection() {
               <Button
                 variant="outline"
                 size="sm"
-                className="border-white/20 bg-neutral-800/80 text-white hover:bg-neutral-800 text-xs h-9 cursor-pointer shadow-sm"
+                className="w-full sm:w-auto justify-center border-white/20 bg-neutral-800/80 text-white hover:bg-neutral-800 text-xs h-10 cursor-pointer shadow-sm"
               >
                 Book Bay
               </Button>

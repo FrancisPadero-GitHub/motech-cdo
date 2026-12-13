@@ -23,18 +23,25 @@ export function FloatingCallBar() {
     <>
       {/* Mobile Sticky Bottom Dock */}
       <div className="fixed bottom-0 left-0 right-0 z-40 sm:hidden bg-card/95 backdrop-blur-md border-t border-border p-3 shadow-xl animate-in slide-in-from-bottom duration-300">
+      <div className="fixed bottom-0 left-0 right-0 z-40 sm:hidden bg-card/95 backdrop-blur-md border-t border-border px-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] shadow-xl animate-in slide-in-from-bottom duration-300">
         <div className="flex items-center gap-2">
           <a
             href={`tel:${BUSINESS_INFO.phoneClean}`}
             className="flex-1 flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-primary text-primary-foreground font-bold text-xs shadow-md active:scale-95 transition-transform"
+            className="flex-1 flex items-center justify-center gap-1.5 min-h-[44px] py-2.5 px-2.5 rounded-xl bg-primary text-primary-foreground font-bold text-xs shadow-md active:scale-95 transition-transform"
           >
             <PhoneCallIcon className="size-4" />
             <span>Call: {BUSINESS_INFO.phone}</span>
+            <PhoneCallIcon className="size-4 shrink-0" />
+            <span className="hidden xs:inline truncate">Call {BUSINESS_INFO.phone}</span>
+            <span className="xs:hidden">Call Now</span>
           </a>
 
           <BookingDialog>
             <button className="flex-1 flex items-center justify-center gap-1.5 py-3 px-3 rounded-xl bg-background border border-border text-foreground font-semibold text-xs active:scale-95 transition-transform shadow-2xs">
               <CalendarDaysIcon className="size-4 text-primary" />
+            <button className="flex-1 flex items-center justify-center gap-1.5 min-h-[44px] py-2.5 px-2.5 rounded-xl bg-background border border-border text-foreground font-semibold text-xs active:scale-95 transition-transform shadow-2xs cursor-pointer">
+              <CalendarDaysIcon className="size-4 text-primary shrink-0" />
               <span>Book Bay</span>
             </button>
           </BookingDialog>

@@ -149,11 +149,14 @@ export function VehiclesSection() {
 
         {/* Tab Buttons (Subtle Horizontal Scroll on Mobile) */}
         <div className="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-2 scrollbar-none mb-8">
+        {/* Tab Buttons (Smooth Edge-to-Edge Horizontal Scroll on Mobile) */}
+        <div className="-mx-4 px-4 sm:mx-0 sm:px-0 flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-2 scrollbar-none mb-6 sm:mb-8 touch-pan-x">
           {VEHICLE_TYPES.map((vehicle, index) => (
             <button
               key={vehicle.id}
               onClick={() => setActiveTab(index)}
               className={`px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer flex items-center gap-2 border ${
+              className={`px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer flex items-center gap-2 border shrink-0 ${
                 activeTab === index
                   ? "bg-neutral-900 text-white border-primary shadow-md"
                   : "bg-neutral-900/60 text-neutral-400 border-white/10 hover:text-white hover:bg-neutral-800"
@@ -167,6 +170,8 @@ export function VehiclesSection() {
         {/* Active Category Card - High Impact Frosted Dark Glass */}
         <div className="max-w-4xl mx-auto rounded-2xl border border-white/10 bg-neutral-900/80 backdrop-blur-md p-6 sm:p-8 shadow-2xl">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-white/10">
+        <div className="max-w-4xl mx-auto rounded-2xl border border-white/10 bg-neutral-900/80 backdrop-blur-md p-5 sm:p-8 shadow-2xl">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6 pb-6 border-b border-white/10">
             <div className="space-y-1.5">
               <div className="flex items-center gap-2">
                 <span className="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-primary/20 text-red-400 border border-primary/30">
@@ -180,15 +185,18 @@ export function VehiclesSection() {
               </h3>
 
               <p className="text-sm text-neutral-300">
+              <p className="text-xs sm:text-sm text-neutral-300">
                 {activeVehicle.tagline}
               </p>
             </div>
 
             {/* CTA Buttons in Active Category */}
             <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto shrink-0">
               <Button
                 onClick={() => handleBookVehicle(activeVehicle.title)}
                 className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs h-10 px-5 shadow-sm cursor-pointer"
+                className="w-full sm:w-auto justify-center bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs h-10 px-5 shadow-sm cursor-pointer"
               >
                 Book Inspection
               </Button>
@@ -196,6 +204,7 @@ export function VehiclesSection() {
               <a
                 href={`tel:${BUSINESS_INFO.phoneClean}`}
                 className="inline-flex items-center gap-2 h-10 px-4 rounded-md border border-white/15 bg-neutral-800/80 hover:bg-neutral-800 text-white text-xs font-semibold transition-colors"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-10 px-4 rounded-md border border-white/15 bg-neutral-800/80 hover:bg-neutral-800 text-white text-xs font-semibold transition-colors"
               >
                 <PhoneCallIcon className="size-3.5 text-primary" />
                 <span>Call {BUSINESS_INFO.phone}</span>
@@ -204,19 +213,23 @@ export function VehiclesSection() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 pt-5 sm:pt-6">
             {/* Common Models */}
             <div className="space-y-2.5">
+            <div className="space-y-2 sm:space-y-2.5">
               <h4 className="text-xs uppercase tracking-wider font-bold text-neutral-400 font-mono flex items-center gap-1.5">
                 <TruckIcon className="size-3.5 text-primary" />
                 Frequently Serviced Models
               </h4>
               <p className="text-xs sm:text-sm text-neutral-200 font-medium bg-neutral-800/50 p-3.5 rounded-xl border border-white/10 leading-relaxed">
+              <p className="text-xs sm:text-sm text-neutral-200 font-medium bg-neutral-800/50 p-3 sm:p-3.5 rounded-xl border border-white/10 leading-relaxed">
                 {activeVehicle.models}
               </p>
             </div>
 
             {/* Popular Treatments */}
             <div className="space-y-2.5">
+            <div className="space-y-2 sm:space-y-2.5">
               <h4 className="text-xs uppercase tracking-wider font-bold text-neutral-400 font-mono flex items-center gap-1.5">
                 <WrenchIcon className="size-3.5 text-primary" />
                 Recommended Treatments
@@ -236,13 +249,17 @@ export function VehiclesSection() {
         {/* Supported Brand Badges */}
         <div className="mt-12 max-w-4xl mx-auto pt-8 border-t border-white/10 text-center">
           <p className="text-xs uppercase tracking-wider font-mono text-neutral-400 mb-4">
+        <div className="mt-10 sm:mt-12 max-w-4xl mx-auto pt-6 sm:pt-8 border-t border-white/10 text-center">
+          <p className="text-xs uppercase tracking-wider font-mono text-neutral-400 mb-3 sm:mb-4">
             Factory Fluid & Scan Protocols Maintained For
           </p>
           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+          <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2.5">
             {POPULAR_BRANDS.map((brand) => (
               <span
                 key={brand}
                 className="px-3 py-1.5 rounded-lg bg-neutral-900/80 border border-white/10 text-xs font-semibold text-neutral-300 hover:text-white hover:border-white/20 transition-colors shadow-sm"
+                className="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg bg-neutral-900/80 border border-white/10 text-[11px] sm:text-xs font-semibold text-neutral-300 hover:text-white hover:border-white/20 transition-colors shadow-sm"
               >
                 {brand}
               </span>

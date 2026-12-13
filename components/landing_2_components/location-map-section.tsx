@@ -75,8 +75,10 @@ export function LocationMapSection() {
 
         {/* 2-Column Grid: Location Details + Interactive Map */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch max-w-6xl mx-auto">
           {/* Details Card - Frosted Dark Glass */}
           <div className="lg:col-span-5 flex flex-col justify-between rounded-2xl border border-white/10 bg-neutral-900/80 backdrop-blur-md p-6 sm:p-8 space-y-6 shadow-2xl">
+          <div className="lg:col-span-5 flex flex-col justify-between rounded-2xl border border-white/10 bg-neutral-900/80 backdrop-blur-md p-5 sm:p-8 space-y-6 shadow-2xl">
             <div className="space-y-6">
               {/* Address block */}
               <div className="space-y-2">
@@ -91,11 +93,13 @@ export function LocationMapSection() {
                 </p>
 
                 <div className="pt-2 flex items-center gap-2">
+                <div className="pt-2 flex flex-wrap sm:flex-nowrap items-center gap-2">
                   <Button
                     variant="outline"
                     size="sm"
                     onClick={handleCopyAddress}
                     className="border-white/15 bg-neutral-800/80 text-white hover:bg-neutral-800 text-xs h-8 shadow-sm"
+                    className="border-white/15 bg-neutral-800/80 text-white hover:bg-neutral-800 text-xs h-8 shadow-sm cursor-pointer"
                   >
                     {copied ? (
                       <>
@@ -130,6 +134,7 @@ export function LocationMapSection() {
                   Operating Hours
                 </span>
                 <div className="space-y-1 text-xs">
+                <div className="space-y-1.5 text-xs">
                   <div className="flex justify-between text-neutral-200">
                     <span>Monday – Saturday</span>
                     <span className="font-semibold text-white">8:00 AM – 5:00 PM</span>
@@ -178,21 +183,27 @@ export function LocationMapSection() {
 
           {/* Interactive Map Embed */}
           <div className="lg:col-span-7 rounded-2xl border border-white/10 overflow-hidden bg-neutral-900/80 shadow-2xl relative min-h-[380px] lg:min-h-[460px]">
+          <div className="lg:col-span-7 rounded-2xl border border-white/10 overflow-hidden bg-neutral-900/80 shadow-2xl relative min-h-[300px] sm:min-h-[380px] lg:min-h-[460px]">
             <iframe
               src={BUSINESS_INFO.googleMapsEmbedUrl}
               width="100%"
               height="100%"
               style={{ border: 0, minHeight: "380px" }}
+              style={{ border: 0, minHeight: "300px" }}
               allowFullScreen={false}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               title="Motech CDO Google Maps Location"
               className="w-full h-full opacity-90 hover:opacity-100 transition-all duration-300"
+              className="w-full h-full opacity-90 hover:opacity-100 transition-all duration-300 min-h-[300px]"
             />
             {/* Overlay quick chip */}
             <div className="absolute top-4 left-4 bg-neutral-950/90 backdrop-blur-md border border-white/15 rounded-lg px-3 py-2 text-xs text-white shadow-md pointer-events-none">
               <p className="font-bold text-white">Motech Auto Care CDO</p>
               <p className="text-[11px] text-neutral-400">Pueblo de Oro, Cagayan de Oro</p>
+            <div className="absolute top-3 left-3 sm:top-4 sm:left-4 bg-neutral-950/90 backdrop-blur-md border border-white/15 rounded-lg px-2.5 py-1.5 sm:px-3 sm:py-2 text-xs text-white shadow-md pointer-events-none">
+              <p className="font-bold text-white text-[11px] sm:text-xs">Motech Auto Care CDO</p>
+              <p className="text-[10px] sm:text-[11px] text-neutral-400">Pueblo de Oro, Cagayan de Oro</p>
             </div>
           </div>
         </div>
